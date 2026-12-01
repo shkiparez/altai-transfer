@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Алтай.Трансфер — поездки Горно-Алтайск ⇄ Новосибирск</title>
+<meta name="description" content="Ежедневные поездки Манжерок — Горно-Алтайск — Новосибирск. Выезд из Горно-Алтайска в 15:00, из Новосибирска в 11:00. Толмачёво, ЖД и Речной вокзал, посылки, авторские туры по Алтаю.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;
+  --bg:#0a0a0a; --bg2:#111; --line:#262626; --text:#f2efe9; --muted:#9b9690;
+  --p:#ea9a78; --p2:#f3b79d; --pd:#c97455; --wa:#25d366;
+  --head:'Oswald',Impact,sans-serif; --body:'Montserrat',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+.wrap{width:min(1240px,100% - 32px);margin-inline:auto}
+.h{font-family:var(--head);font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em}
+.p{color:var(--p)}
+section{padding:120px 0;position:relative}
+.sec-title{font-size:clamp(40px,6.4vw,84px)}
+.sec-sub{color:var(--muted);margin-top:14px;font-size:15px}
+.center{text-align:center}
+
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:54px;padding:0 30px;border-radius:999px;background:var(--p);color:#1a0d07;font-weight:700;font-size:14px;letter-spacing:.06em;text-transform:uppercase;border:0;cursor:pointer;transition:background .2s,transform .2s}
+.pill:hover{background:var(--p2);transform:translateY(-2px)}
+.pill svg{width:20px;height:20px}
+.pill.sm{height:38px;padding:0 20px;font-size:12px}
+.pill.line{background:transparent;color:var(--text);border:1px solid rgba(242,239,233,.3)}
+.pill.line:hover{border-color:var(--p);color:var(--p)}
+.pill.wa{background:var(--wa);color:#fff}
+
+/* header */
+header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s}
+header.scrolled{background:rgba(10,10,10,.85);backdrop-filter:blur(12px)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{font-family:var(--head);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.01em}
+.brand b{color:var(--p);font-weight:700}
+.menu{display:flex;gap:30px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.menu a{opacity:.8;transition:.2s}.menu a:hover{opacity:1;color:var(--p)}
+.nav-r{display:flex;align-items:center;gap:18px}
+.nav-ph{font-weight:700;font-size:15px}
+.burger{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--text);cursor:pointer}
+.burger svg{width:20px;height:20px;margin:auto}
+
+/* hero */
+.hero{padding:120px 0 80px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
+.hero-brand{font-size:clamp(44px,11.2vw,170px);text-align:center;white-space:nowrap;line-height:.85;letter-spacing:-.01em;padding:0 8px}
+.hero-brand span{display:inline-block;opacity:0;transform:translateY(40px);animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+.hero-brand span:nth-child(2){animation-delay:.12s}
+@keyframes up{to{opacity:1;transform:none}}
+.film{margin-top:46px;overflow:hidden;position:relative}
+.film-track{display:flex;gap:10px;width:max-content;animation:film 55s linear infinite}
+.film:hover .film-track{animation-play-state:paused}
+@keyframes film{to{transform:translateX(-50%)}}
+.frame{width:210px;flex:none}
+.frame img{width:210px;height:150px;object-fit:cover;filter:saturate(.9)}
+.frame small{display:block;margin-top:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.film::before{content:"";position:absolute;inset:-6px 0 auto;height:6px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 28px)}
+.hero-bottom{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:40px;align-items:end;margin-top:56px}
+.hero-dots{display:grid;gap:12px}
+.hero-dots i{display:block;width:18px;height:18px;border-radius:50%;border:2px solid var(--p)}
+.hero-dots i:first-child{background:var(--p)}
+.hero-q{font-weight:700;font-size:18px;line-height:1.35}
+.hero-q em{display:block;font-style:normal;color:var(--p);margin-top:10px}
+.hero-time{display:flex;gap:30px}
+.hero-time div small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero-time div b{font-family:var(--head);font-size:52px;line-height:1;color:var(--p)}
+.hero-time div span{display:block;font-size:13px;font-weight:600}
+.hero-cta{display:flex;flex-direction:column;gap:10px}
+
+/* stories carousel */
+.stories{overflow:hidden}
+.st-head{display:flex;flex-direction:column;align-items:center;text-align:center}
+.arrows{display:flex;gap:10px;margin-top:22px}
+.arrows button{width:42px;height:42px;border-radius:50%;background:var(--p);color:#1a0d07;border:0;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.arrows button:hover{background:var(--p2)}
+.arrows svg{width:18px;height:18px}
+.st-row{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:46px max(16px,calc((100vw - 1240px)/2)) 10px;scrollbar-width:none}
+.st-row::-webkit-scrollbar{display:none}
+.story{flex:none;width:250px;aspect-ratio:9/16;position:relative;overflow:hidden;scroll-snap-align:start;background:#1a1a1a;display:flex;flex-direction:column;padding:22px 20px}
+.story img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.story:hover img{transform:scale(1.06)}
+.story::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,.05) 35%,rgba(0,0,0,.2) 55%,rgba(0,0,0,.92) 100%)}
+.story>*:not(img){position:relative;z-index:2}
+.story .tagline{font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;text-align:center;opacity:.85}
+.story h3{font-size:27px;margin-top:auto;line-height:1.02}
+.story h3 .p{display:block;font-size:22px;margin-top:4px}
+.story p{font-size:13px;font-weight:600;margin-top:10px;color:#ddd}
+.story .t{font-family:var(--head);font-size:44px;color:var(--p);line-height:1;margin-top:6px}
+.story .pill{margin-top:16px;align-self:flex-start}
+.story.peach{background:var(--p);color:#1a0d07}
+.story.peach::after{display:none}
+.story.peach p{color:#3d1f12}
+.story.peach .t{color:#1a0d07}
+.story.peach .pill{background:#1a0d07;color:var(--p)}
+
+/* directions */
+.dir-title{font-size:clamp(60px,12vw,170px);margin-left:-.06em}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 34px;margin:40px 0 50px}
+.tabs button{background:none;border:0;color:var(--text);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:8px 0;cursor:pointer;border-bottom:2px solid transparent;transition:.2s}
+.tabs button:hover{color:var(--p)}
+.tabs button.on{color:var(--p);border-color:var(--p)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.card{display:flex;flex-direction:column;animation:fade .5s both}
+@keyframes fade{from{opacity:0;transform:translateY(16px)}}
+.card .im{aspect-ratio:3/4;overflow:hidden;background:#1a1a1a}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .im img{transform:scale(1.06)}
+.card h3{font-size:24px;color:var(--p);margin-top:18px}
+.card .meta{font-weight:700;font-size:15px;margin-top:8px}
+.card .desc{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
+.card .pill{margin-top:18px;align-self:flex-start}
+
+/* peach band */
+.band{background:var(--p);color:#1a0d07;padding:100px 0}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.band b{display:block;font-family:var(--head);font-size:clamp(56px,7vw,104px);line-height:.9}
+.band span{display:block;margin-top:14px;font-weight:700;font-size:15px;max-width:220px}
+.band-top{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:70px;flex-wrap:wrap}
+.band-top h2{font-size:clamp(36px,5vw,64px)}
+.band-top p{max-width:420px;font-weight:600}
+
+/* atmosphere */
+.mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:180px;gap:8px;margin-top:50px}
+.mosaic div{overflow:hidden;background:#1a1a1a}
+.mosaic img{width:100%;height:100%;object-fit:cover;transition:transform .8s,filter .4s;filter:grayscale(.25)}
+.mosaic div:hover img{transform:scale(1.06);filter:none}
+.m1{grid-column:span 2;grid-row:span 2}.m2{grid-column:span 2}.m3{grid-column:span 2;grid-row:span 2}.m4{grid-column:span 2}
+.m5{grid-column:span 3}.m6{grid-column:span 3}.m7{grid-column:span 2}.m8{grid-column:span 2}.m9{grid-column:span 2}
+
+/* booking */
+.book-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:start}
+.book-l .sec-title{font-size:clamp(40px,5.4vw,72px)}
+.book-l p{color:var(--muted);margin-top:20px;max-width:420px}
+.book-ph{margin-top:40px;display:grid;gap:6px}
+.book-ph small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.book-ph a{font-family:var(--head);font-size:40px;line-height:1}
+.book-ph a:hover{color:var(--p)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f.full{grid-column:1/-1}
+.f>span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid #3a3a3a;color:var(--text);font:600 17px var(--body);padding:10px 0;outline:none;border-radius:0;-webkit-appearance:none;appearance:none;transition:border-color .2s;width:100%}
+.f select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ea9a78' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 0 center;background-size:18px;padding-right:28px}
+.f select option{background:#111;color:var(--text)}
+.f textarea{resize:vertical;min-height:70px}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--p)}
+.f input::placeholder,.f textarea::placeholder{color:#555}
+.f input[type=date]{color-scheme:dark}
+.f.err input{border-color:#ef4444}
+.types{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.types input{position:absolute;opacity:0;pointer-events:none}
+.types label{height:42px;padding:0 20px;border-radius:999px;border:1px solid #3a3a3a;display:flex;align-items:center;font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:.2s}
+.types input:checked+label{background:var(--p);border-color:var(--p);color:#1a0d07}
+.types input:focus-visible+label{outline:2px solid var(--p);outline-offset:2px}
+.stepper{display:flex;align-items:center;border-bottom:1px solid #3a3a3a}
+.stepper button{width:40px;height:44px;background:none;border:0;color:var(--p);font-size:22px;cursor:pointer}
+.stepper output{flex:1;text-align:center;font-weight:700;font-size:17px}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.form-foot small{color:var(--muted);font-size:12px;max-width:300px}
+.hide{display:none!important}
+
+/* drivers */
+.drivers{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:50px}
+.drv{padding:36px 30px 36px 0;border-bottom:1px solid var(--line)}
+.drv+.drv{padding-left:30px;border-left:1px solid var(--line)}
+.drv small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--p);font-weight:700}
+.drv h3{font-size:42px;margin-top:10px}
+.drv a.ph{display:block;font-weight:700;font-size:20px;margin-top:10px}
+.drv a.ph:hover{color:var(--p)}
+.drv .links{display:flex;gap:18px;margin-top:18px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.drv .links a{border-bottom:1px solid currentColor;padding-bottom:2px}
+.drv .links a:hover{color:var(--p)}
+
+/* big text */
+.big{padding:60px 0 120px;overflow:hidden}
+.big .h{font-size:clamp(56px,13vw,200px);white-space:nowrap;line-height:.86}
+.big .l1{color:var(--p)}
+.big .l2{padding-left:12vw}
+.big .l3{color:transparent;-webkit-text-stroke:2px var(--p);padding-left:4vw}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start}
+.faq-grid .sec-title{font-size:clamp(36px,4.6vw,60px);color:var(--p)}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-weight:700;font-size:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--p);color:#1a0d07;display:grid;place-items:center;font-style:normal;font-size:20px;font-weight:600;transition:transform .25s}
+.faq details[open] summary i{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding:0 50px 24px 0;font-size:15px}
+
+footer{border-top:1px solid var(--line);padding:60px 0 40px}
+.foot{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:30px;align-items:start}
+.foot .brand{font-size:40px;line-height:1}
+.foot p{color:var(--muted);font-size:13px;margin-top:12px}
+.foot h4{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.foot li{list-style:none;font-weight:600;font-size:14px;margin-bottom:6px}
+.foot li a:hover{color:var(--p)}
+.up{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.1em;transition:.2s}
+.up:hover{background:var(--p);color:#1a0d07;border-color:var(--p)}
+.copy{margin-top:50px;color:#5d5a56;font-size:12px}
+
+.fab{position:fixed;right:22px;bottom:22px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px -8px rgba(37,211,102,.6);transition:transform .2s}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:32px;height:32px;color:#fff}
+.mbar{display:none}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+
+.mmenu{position:fixed;inset:0;z-index:70;background:var(--bg);padding:20px 16px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s}
+.mmenu.open{transform:none}
+.mmenu .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.mmenu a.l{font-family:var(--head);font-weight:700;font-size:44px;text-transform:uppercase;line-height:1.25}
+.mmenu a.l:hover{color:var(--p)}
+.mmenu .pill{margin-top:auto}
+
+@media (max-width:1060px){
+  .menu,.nav-ph{display:none}
+  .burger{display:grid}
+  .hero-bottom{grid-template-columns:1fr 1fr;gap:30px}
+  .hero-dots{display:none}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .band-grid{grid-template-columns:repeat(2,1fr);row-gap:50px}
+  .book-grid,.faq-grid{grid-template-columns:minmax(0,1fr);gap:50px}
+  .drivers{grid-template-columns:1fr}
+  .drv,.drv+.drv{padding:28px 0;border-left:0}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  section{padding:80px 0}
+  .nav .pill{display:none}
+  .hero{min-height:auto;padding:110px 0 50px}
+  .hero-brand{font-size:11.6vw}
+  .frame,.frame img{width:150px}.frame img{height:110px}
+  .hero-bottom{grid-template-columns:1fr;margin-top:40px}
+  .hero-time b{font-size:44px}
+  .hero-cta .pill{width:100%}
+  .story{width:72vw}
+  .cards{grid-template-columns:1fr 1fr;gap:16px}
+  .card h3{font-size:19px}
+  .card .desc{display:none}
+  .card .pill{height:34px;padding:0 14px;font-size:11px}
+  .band{padding:70px 0}
+  .band-top{margin-bottom:46px}
+  .mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px;grid-auto-flow:dense}
+  .mosaic div{grid-column:span 1!important;grid-row:span 1!important}
+  .mosaic .m1,.mosaic .m5{grid-column:span 2!important;grid-row:span 2!important}
+  .form{grid-template-columns:1fr;gap:22px}
+  .form-foot .pill{width:100%}
+  .faq details p{padding-right:0}
+  .foot{grid-template-columns:1fr}
+  .fab{display:none}
+  footer{padding-bottom:110px}
+  .mbar{display:grid;grid-template-columns:1fr 1.5fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(10,10,10,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+  .mbar .pill{height:50px;padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.hero-brand span{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.65-2.05-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.5 9.5 0 0 1-4.84-1.33l-.35-.21-3.6.94.96-3.5-.23-.36a9.46 9.46 0 0 1-1.45-5.04c0-5.24 4.27-9.5 9.52-9.5 2.54 0 4.93.99 6.72 2.79a9.43 9.43 0 0 1 2.78 6.72c0 5.24-4.27 9.5-9.5 9.5m8.09-17.59A11.36 11.36 0 0 0 12.05.55C5.75.55.62 5.67.62 11.97c0 2.01.53 3.98 1.53 5.71L.53 23.6l6.06-1.59a11.4 11.4 0 0 0 5.46 1.39h.01c6.3 0 11.43-5.13 11.43-11.43 0-3.05-1.19-5.92-3.35-8.08"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="i-l" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-r" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M9 6l6 6-6 6"/></symbol>
+</svg>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Алтай<b>.трансфер</b></a>
+    <nav class="menu">
+      <a href="#trips">Рейсы</a>
+      <a href="#dirs">Направления</a>
+      <a href="#atmo">Атмосфера</a>
+      <a href="#book">Бронь</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="nav-r">
+      <a class="nav-ph" href="tel:+79835808787">8 983 580-87-87</a>
+      <a class="pill sm" href="#book">Забронировать</a>
+      <button class="burger" id="burger" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <div class="top">
+    <span class="brand">Алтай<b>.трансфер</b></span>
+    <button class="burger" id="mclose" aria-label="Закрыть" style="display:grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <a class="l" href="#trips">Рейсы</a>
+  <a class="l" href="#dirs">Направления</a>
+  <a class="l" href="#atmo">Атмосфера</a>
+  <a class="l" href="#book">Бронь</a>
+  <a class="l" href="#faq">Вопросы</a>
+  <a class="l" href="#contacts">Контакты</a>
+  <a class="pill wa" href="https://wa.me/79835808787" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Написать в WhatsApp</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <h1 class="h hero-brand"><span>Алтай</span><span class="p">.трансфер</span></h1>
+
+  <div class="film" aria-hidden="true">
+    <div class="film-track" id="film"></div>
+  </div>
+
+  <div class="wrap hero-bottom">
+    <div class="hero-dots"><i></i><i></i></div>
+    <p class="hero-q">Каждый день из Горно-Алтайска в&nbsp;Новосибирск и&nbsp;обратно.<em>Без пересадок. Комфортно. Надёжно.</em></p>
+    <div class="hero-time">
+      <div><small>Из Горно-Алтайска</small><b>15:00</b><span>от автовокзала</span></div>
+      <div><small>Из Новосибирска</small><b>11:00</b><span>от Речного вокзала</span></div>
+    </div>
+    <div class="hero-cta">
+      <a class="pill" href="#book">Забронировать место</a>
+      <a class="pill line" href="https://wa.me/79835808787" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- STORIES -->
+<section class="stories" id="trips" style="padding-top:40px">
+  <div class="wrap st-head rv">
+    <h2 class="h sec-title p">Актуальные рейсы</h2>
+    <p class="sec-sub">Выезжаем по маршруту ежедневно, без выходных</p>
+    <div class="arrows">
+      <button id="stL" aria-label="Назад"><svg><use href="#i-l"/></svg></button>
+      <button id="stR" aria-label="Вперёд"><svg><use href="#i-r"/></svg></button>
+    </div>
+  </div>
+  <div class="st-row" id="stRow">
+    <article class="story">
+      <img src="img/hero-altai.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">Горно-Алтайск<span class="p">→ Новосибирск</span></h3>
+      <div class="t">15:00</div>
+      <p>Ежедневно, от автовокзала</p>
+      <a class="pill sm js-book" href="#book" data-type="trip" data-dir="0">Забронировать</a>
+    </article>
+    <article class="story">
+      <img src="img/van-city.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">Новосибирск<span class="p">→ Горно-Алтайск</span></h3>
+      <div class="t">11:00</div>
+      <p>Ежедневно, от Речного вокзала</p>
+      <a class="pill sm js-book" href="#book" data-type="trip" data-dir="1">Забронировать</a>
+    </article>
+    <article class="story">
+      <img src="img/g-mountains.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">ГЛК «Манжерок»<span class="p">→ Новосибирск</span></h3>
+      <p>Заберём с курорта по договорённости</p>
+      <a class="pill sm js-book" href="#book" data-type="trip" data-dir="2">Забронировать</a>
+    </article>
+    <article class="story">
+      <img src="img/van-airport.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">Аэропорт<span class="p">Толмачёво</span></h3>
+      <p>Встретим с рейса и отвезём к вылету</p>
+      <a class="pill sm js-book" href="#book" data-type="transfer" data-dir="0">Заказать</a>
+    </article>
+    <article class="story">
+      <img src="img/g-city.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">ЖД и Речной<span class="p">вокзал</span></h3>
+      <p>Доставка по городу по договорённости</p>
+      <a class="pill sm js-book" href="#book" data-type="transfer" data-dir="1">Заказать</a>
+    </article>
+    <article class="story peach">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">Привезём<br>ваши посылки</h3>
+      <p>Быстро, надёжно, аккуратно. Из рук в руки по всему маршруту.</p>
+      <a class="pill sm js-book" href="#book" data-type="parcel">Отправить</a>
+    </article>
+    <article class="story">
+      <img src="img/g-alps3.jpg" alt="" loading="lazy">
+      <div class="tagline">алтай.трансфер</div>
+      <h3 class="h">Авторские туры<span class="p">по Алтаю</span></h3>
+      <p>Индивидуальные и групповые экскурсии</p>
+      <a class="pill sm js-book" href="#book" data-type="tour">Подобрать</a>
+    </article>
+  </div>
+</section>
+
+<!-- DIRECTIONS -->
+<section id="dirs" style="padding-top:60px">
+  <div class="wrap">
+    <h2 class="h dir-title p rv">Направления</h2>
+    <div class="tabs" role="tablist">
+      <button class="on" data-tab="trip">Поездки</button>
+      <button data-tab="transfer">Трансферы</button>
+      <button data-tab="parcel">Посылки</button>
+      <button data-tab="tour">Туры по Алтаю</button>
+    </div>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band">
+  <div class="wrap">
+    <div class="band-top">
+      <h2 class="h">Ваш комфорт —<br>наша забота</h2>
+      <p>Просторный минивэн, опытные водители и прямая дорога без пересадок. Просто скажите, откуда вас забрать.</p>
+    </div>
+    <div class="band-grid">
+      <div class="rv"><b>7/7</b><span>Ездим каждый день, без выходных</span></div>
+      <div class="rv"><b>15:00</b><span>Выезд из Горно-Алтайска</span></div>
+      <div class="rv"><b>11:00</b><span>Обратный выезд из Новосибирска</span></div>
+      <div class="rv"><b>≈460</b><span>километров без пересадок</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ATMOSPHERE -->
+<section id="atmo">
+  <div class="wrap">
+    <h2 class="h sec-title rv">Атмосфера <span class="p">дороги</span></h2>
+    <div class="mosaic">
+      <div class="m1 rv"><img src="img/hero-altai.jpg" alt="" loading="lazy"></div>
+      <div class="m2 rv"><img src="img/g-city.jpg" alt="" loading="lazy"></div>
+      <div class="m3 rv"><img src="img/g-road3.jpg" alt="" loading="lazy"></div>
+      <div class="m4 rv"><img src="img/g-wheel4.jpg" alt="" loading="lazy"></div>
+      <div class="m5 rv"><img src="img/van-airport.jpg" alt="" loading="lazy"></div>
+      <div class="m6 rv"><img src="img/van-city.jpg" alt="" loading="lazy"></div>
+      <div class="m7 rv"><img src="img/g-mountains.jpg" alt="" loading="lazy"></div>
+      <div class="m8 rv"><img src="img/g-side2.jpg" alt="" loading="lazy"></div>
+      <div class="m9 rv"><img src="img/g-alps3.jpg" alt="" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" style="background:var(--bg2)">
+  <div class="wrap book-grid">
+    <div class="book-l rv">
+      <h2 class="h sec-title">Забронировать <span class="p">место</span></h2>
+      <p>Заполните анкету: заявка откроется в WhatsApp с готовым текстом. Останется нажать «Отправить», и водитель подтвердит место.</p>
+      <div class="book-ph">
+        <small>Или позвоните</small>
+        <a href="tel:+79835808787">8 983 580-87-87</a>
+      </div>
+    </div>
+
+    <form class="form rv" id="form" novalidate>
+      <div class="types" role="radiogroup" aria-label="Что нужно">
+        <input type="radio" name="type" id="t1" value="trip" checked><label for="t1">Поездка</label>
+        <input type="radio" name="type" id="t2" value="transfer"><label for="t2">Трансфер</label>
+        <input type="radio" name="type" id="t3" value="parcel"><label for="t3">Посылка</label>
+        <input type="radio" name="type" id="t4" value="tour"><label for="t4">Тур</label>
+      </div>
+
+      <label class="f full" data-for="trip parcel"><span>Направление</span>
+        <select name="dir">
+          <option>Горно-Алтайск → Новосибирск (15:00)</option>
+          <option>Новосибирск → Горно-Алтайск (11:00)</option>
+          <option>Манжерок → Новосибирск</option>
+          <option>Новосибирск → Манжерок</option>
+        </select>
+      </label>
+      <label class="f full hide" data-for="transfer"><span>Куда нужно</span>
+        <select name="tdir">
+          <option>Аэропорт Толмачёво</option>
+          <option>ЖД вокзал</option>
+          <option>Речной вокзал</option>
+          <option>Другой адрес</option>
+        </select>
+      </label>
+      <label class="f full hide" data-for="tour"><span>Формат тура</span>
+        <select name="tour">
+          <option>Индивидуальный тур</option>
+          <option>Групповой тур</option>
+          <option>Экскурсия на день</option>
+          <option>Пока не знаю, нужна консультация</option>
+        </select>
+      </label>
+
+      <label class="f"><span>Дата</span><input type="date" name="date" id="date"></label>
+      <div class="f" data-for="trip transfer tour"><span id="paxLbl">Пассажиров</span>
+        <div class="stepper"><button type="button" id="minus" aria-label="Меньше">−</button><output id="pax">1</output><button type="button" id="plus" aria-label="Больше">+</button></div>
+      </div>
+      <label class="f hide" data-for="parcel"><span>Что за посылка</span><input type="text" name="parcel" placeholder="Коробка, документы…"></label>
+
+      <label class="f" data-for="trip transfer parcel"><span>Откуда забрать</span><input type="text" name="from" placeholder="Адрес или место"></label>
+      <label class="f" data-for="trip transfer parcel"><span>Куда отвезти</span><input type="text" name="to" placeholder="Адрес, вокзал, аэропорт"></label>
+
+      <label class="f" id="fName"><span>Ваше имя</span><input type="text" name="name" placeholder="Как к вам обращаться" autocomplete="name"></label>
+      <label class="f" id="fPhone"><span>Телефон</span><input type="tel" name="phone" placeholder="+7 (___) ___-__-__" autocomplete="tel" inputmode="tel"></label>
+      <label class="f full"><span>Комментарий</span><textarea name="comment" placeholder="Багаж, детское кресло, номер рейса или поезда…"></textarea></label>
+
+      <div class="form-foot">
+        <button class="pill wa" type="submit"><svg><use href="#i-wa"/></svg>Отправить в WhatsApp</button>
+        <a class="pill hide" id="waLink" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Открыть WhatsApp с заявкой</a>
+        <small>Данные никуда не сохраняются, сообщение уходит только водителю</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="wrap">
+    <h2 class="h sec-title rv">Наши <span class="p">водители</span></h2>
+    <p class="sec-sub rv">Звоните или пишите в WhatsApp и Telegram. Будем рады помочь!</p>
+    <div class="drivers">
+      <div class="drv rv"><small>Приём заявок</small><h3 class="h">Аяс</h3><a class="ph" href="tel:+79835808787">8 983 580-87-87</a>
+        <div class="links"><a href="https://wa.me/79835808787" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+79835808787" target="_blank" rel="noopener">Telegram</a></div></div>
+      <div class="drv rv"><small>Водитель</small><h3 class="h">Актлек</h3><a class="ph" href="tel:+79136930909">8 913 693-09-09</a>
+        <div class="links"><a href="https://wa.me/79136930909" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+79136930909" target="_blank" rel="noopener">Telegram</a></div></div>
+      <div class="drv rv"><small>Водитель</small><h3 class="h">Нурболат</h3><a class="ph" href="tel:+79139942186">8 913 994-21-86</a>
+        <div class="links"><a href="https://wa.me/79139942186" target="_blank" rel="noopener">WhatsApp</a><a href="https://t.me/+79139942186" target="_blank" rel="noopener">Telegram</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG TEXT -->
+<div class="big" aria-hidden="true">
+  <div class="h l1" data-par="-0.12">Там, где</div>
+  <div class="h l2" data-par="0.1">начинается</div>
+  <div class="h l3" data-par="-0.08">Алтай</div>
+</div>
+
+<!-- FAQ -->
+<section class="faq" id="faq" style="padding-top:0">
+  <div class="wrap faq-grid">
+    <h2 class="h sec-title rv">Вопросы —<br>ответы</h2>
+    <div class="rv">
+      <details><summary>Как забронировать место?<i>+</i></summary><p>Заполните анкету на сайте: она откроется в WhatsApp с готовым сообщением. Или позвоните по любому из номеров. Водитель подтвердит бронь.</p></details>
+      <details><summary>Откуда отправление?<i>+</i></summary><p>Из Горно-Алтайска — от автовокзала в 15:00. Из Новосибирска — от Речного вокзала в 11:00. Забрать с другого адреса или из Манжерока можно по договорённости.</p></details>
+      <details><summary>Встречаете в аэропорту и на вокзале?<i>+</i></summary><p>Да. Встретим и отвезём в аэропорт Толмачёво, на ЖД вокзал и на Речной вокзал. В комментарии к заявке укажите номер рейса или поезда.</p></details>
+      <details><summary>Можно передать посылку?<i>+</i></summary><p>Да, передаём и доставляем посылки по маршруту. Выберите «Посылка» в анкете и опишите, что нужно отвезти.</p></details>
+      <details><summary>Сколько стоит поездка?<i>+</i></summary><p>Стоимость зависит от направления и адреса посадки. Напишите или позвоните, назовём точную цену.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div><div class="brand">Алтай<b>.трансфер</b></div><p>Ежедневные поездки Манжерок — Горно-Алтайск — Новосибирск</p></div>
+      <div><h4>Разделы</h4><ul><li><a href="#trips">Рейсы</a></li><li><a href="#dirs">Направления</a></li><li><a href="#book">Бронь</a></li><li><a href="#faq">Вопросы</a></li></ul></div>
+      <div><h4>Контакты</h4><ul><li><a href="tel:+79835808787">8 983 580-87-87</a></li><li><a href="tel:+79136930909">8 913 693-09-09</a></li><li><a href="tel:+79139942186">8 913 994-21-86</a></li></ul></div>
+      <a class="up" href="#top">НАВЕРХ</a>
+    </div>
+    <div class="copy">© 2026 Алтай.Трансфер</div>
+  </div>
+</footer>
+
+<a class="fab" href="https://wa.me/79835808787" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#i-wa"/></svg></a>
+<div class="mbar">
+  <a class="pill line" href="tel:+79835808787"><svg><use href="#i-phone"/></svg>Звонок</a>
+  <a class="pill" href="#book">Забронировать</a>
+</div>
+
+<script>
+const WA = '79835808787';
+
+// header + menu
+const hdr = document.getElementById('hdr');
+const onScroll = () => hdr.classList.toggle('scrolled', scrollY > 30);
+addEventListener('scroll', onScroll, {passive:true}); onScroll();
+const mm = document.getElementById('mmenu');
+document.getElementById('burger').onclick = () => mm.classList.add('open');
+document.getElementById('mclose').onclick = () => mm.classList.remove('open');
+mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+// filmstrip
+const frames = [
+  ['hero-altai','Горный Алтай'],['g-city','Новосибирск'],['van-airport','Толмачёво'],['g-road3','Чуйский тракт'],
+  ['g-wheel4','В пути'],['g-mountains','Манжерок'],['van-city','Речной вокзал'],['g-alps3','Горно-Алтайск'],['g-side2','Комфортный салон']
+];
+const film = document.getElementById('film');
+const fh = frames.map(([f,c]) => `<div class="frame"><img src="img/${f}.jpg" alt=""><small>${c}</small></div>`).join('');
+film.innerHTML = fh + fh;
+
+// stories arrows
+const row = document.getElementById('stRow');
+document.getElementById('stL').onclick = () => row.scrollBy({left:-280, behavior:'smooth'});
+document.getElementById('stR').onclick = () => row.scrollBy({left:280, behavior:'smooth'});
+
+// directions tabs
+const D = {
+  trip: [
+    ['hero-altai','Горно-Алтайск → Новосибирск','Ежедневно · 15:00','От автовокзала Горно-Алтайска',0],
+    ['van-city','Новосибирск → Горно-Алтайск','Ежедневно · 11:00','От Речного вокзала Новосибирска',1],
+    ['g-mountains','Манжерок → Новосибирск','По договорённости','Заберём с курорта ГЛК «Манжерок»',2],
+    ['g-alps3','Новосибирск → Манжерок','По договорённости','Довезём прямо до курорта',3],
+  ],
+  transfer: [
+    ['van-airport','Аэропорт Толмачёво','Встреча и проводы','Подстроимся под ваш рейс',0],
+    ['g-side2','ЖД вокзал','Новосибирск-Главный','Встретим с поезда и отвезём',1],
+    ['g-city','Речной вокзал','Точка отправления','Отсюда выезжаем в 11:00',2],
+    ['g-wheel4','По городу','По договорённости','Заберём и довезём до адреса',3],
+  ],
+  parcel: [
+    ['g-road3','Горно-Алтайск → Новосибирск','С рейсом в 15:00','Передадим в тот же день',0],
+    ['van-city','Новосибирск → Горно-Алтайск','С рейсом в 11:00','Передадим в тот же день',1],
+    ['g-mountains','Манжерок','По договорённости','Доставим на курорт',2],
+    ['van-airport','До адреса','По договорённости','Из рук в руки, аккуратно',0],
+  ],
+  tour: [
+    ['g-alps3','Индивидуальный тур','Под ваши даты','Маршрут только для вашей компании',0],
+    ['hero-altai','Групповой тур','В компании','Авторские маршруты по Алтаю',1],
+    ['g-mountains','Экскурсия на день','Однодневная','Главные места рядом с Горно-Алтайском',2],
+    ['g-road3','Свой маршрут','Консультация','Расскажите, что хотите увидеть',3],
+  ]
+};
+const BTN = {trip:'Забронировать', transfer:'Заказать', parcel:'Отправить', tour:'Подробнее'};
+const cards = document.getElementById('cards');
+function renderTab(t){
+  cards.innerHTML = D[t].map(([img,title,meta,desc,idx],i) =>
+    `<div class="card" style="animation-delay:${i*70}ms"><div class="im"><img src="img/${img}.jpg" alt="" loading="lazy"></div>
+     <h3 class="h">${title}</h3><div class="meta">${meta}</div><div class="desc">${desc}</div>
+     <a class="pill sm js-book" href="#book" data-type="${t}" data-dir="${idx}">${BTN[t]}</a></div>`).join('');
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  renderTab(b.dataset.tab);
+});
+renderTab('trip');
+
+// reveal
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i) => { el.style.transitionDelay = (i % 4) * 70 + 'ms'; io.observe(el); });
+
+// parallax big text
+const par = document.querySelectorAll('[data-par]');
+addEventListener('scroll', () => {
+  par.forEach(el => { const r = el.getBoundingClientRect(); const c = r.top + r.height/2 - innerHeight/2; el.style.transform = `translateX(${c * el.dataset.par}px)`; });
+}, {passive:true});
+
+// form
+const form = document.getElementById('form');
+const nowTz = () => { const n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 420) * 60000); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+const date = document.getElementById('date'); date.min = iso(nowTz()); date.value = iso(nowTz());
+let pax = 1; const paxOut = document.getElementById('pax');
+document.getElementById('minus').onclick = () => { pax = Math.max(1, pax-1); paxOut.textContent = pax; };
+document.getElementById('plus').onclick = () => { pax = Math.min(20, pax+1); paxOut.textContent = pax; };
+
+function applyType(){
+  const v = form.type.value;
+  form.querySelectorAll('[data-for]').forEach(el => el.classList.toggle('hide', !el.dataset.for.split(' ').includes(v)));
+  document.getElementById('paxLbl').textContent = v === 'tour' ? 'Сколько человек' : 'Пассажиров';
+}
+form.querySelectorAll('input[name=type]').forEach(r => r.addEventListener('change', applyType));
+applyType();
+
+// "Забронировать" buttons prefill the form
+document.addEventListener('click', e => {
+  const a = e.target.closest('.js-book'); if (!a) return;
+  const t = a.dataset.type, i = +a.dataset.dir || 0;
+  form.querySelector(`input[name=type][value=${t}]`).checked = true; applyType();
+  const sel = t === 'transfer' ? form.tdir : t === 'tour' ? form.tour : form.dir;
+  if (t !== 'parcel' || i < form.dir.options.length) sel.selectedIndex = Math.min(i, sel.options.length - 1);
+});
+
+const phone = form.phone;
+phone.addEventListener('input', () => {
+  let d = phone.value.replace(/\D/g,''); if (!d) { phone.value=''; return; }
+  if (d[0] === '8') d = '7' + d.slice(1); if (d[0] !== '7') d = '7' + d; d = d.slice(0,11);
+  let s = '+7'; if (d.length>1) s += ' (' + d.slice(1,4); if (d.length>=4) s += ')'; if (d.length>4) s += ' ' + d.slice(4,7);
+  if (d.length>7) s += '-' + d.slice(7,9); if (d.length>9) s += '-' + d.slice(9,11);
+  phone.value = s;
+});
+
+const fmtDate = v => { if (!v) return ''; const [y,m,d] = v.split('-'); return `${d}.${m}.${y}`; };
+form.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = form, v = f.type.value;
+  const nameOk = f.name.value.trim().length > 1, phoneOk = f.phone.value.replace(/\D/g,'').length === 11;
+  document.getElementById('fName').classList.toggle('err', !nameOk);
+  document.getElementById('fPhone').classList.toggle('err', !phoneOk);
+  if (!nameOk) return f.name.focus();
+  if (!phoneOk) return f.phone.focus();
+
+  const titles = {trip:'🚐 Бронь места', transfer:'✈️ Трансфер', parcel:'📦 Посылка', tour:'🏔️ Тур по Алтаю'};
+  const L = ['Здравствуйте! Заявка с сайта', '', '*' + titles[v] + '*'];
+  if (v==='trip' || v==='parcel') L.push('Направление: ' + f.dir.value);
+  if (v==='transfer') L.push('Куда: ' + f.tdir.value);
+  if (v==='tour') L.push('Формат: ' + f.tour.value);
+  if (f.date.value) L.push('Дата: ' + fmtDate(f.date.value));
+  if (v!=='parcel') L.push((v==='tour' ? 'Человек: ' : 'Пассажиров: ') + pax);
+  if (v==='parcel' && f.parcel.value.trim()) L.push('Посылка: ' + f.parcel.value.trim());
+  if (v!=='tour') {
+    if (f.from.value.trim()) L.push('Откуда: ' + f.from.value.trim());
+    if (f.to.value.trim()) L.push('Куда отвезти: ' + f.to.value.trim());
+  }
+  L.push('', 'Имя: ' + f.name.value.trim(), 'Телефон: ' + f.phone.value);
+  if (f.comment.value.trim()) L.push('Комментарий: ' + f.comment.value.trim());
+  const url = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(L.join('\n'));
+  const link = document.getElementById('waLink');
+  link.href = url; link.classList.remove('hide');
+  let w = null; try { w = window.open(url, '_blank'); } catch (_) {}
+  if (!w) link.scrollIntoView({block:'center'});
+});
+</script>
+</body>
+</html>
